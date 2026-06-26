@@ -52,6 +52,9 @@ function fetcchCards(ele) {
     makeApiCall("GET", postUrl, null)
       .then((res) => {
         creatCards(res);
+        $(function () {
+          $('[data-toggle="tooltip"]').tooltip();
+        });
       })
       .catch((err) => {
         snackbar("something went wrong", "error");
@@ -106,6 +109,9 @@ function onSubmitCard(eve) {
   makeApiCall("POST", postUrl, newObj)
     .then((res) => {
       creatSingleCard(newObj);
+      $(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+      });
     })
     .catch((err) => {
       snackbar("something went wrong", "error");
@@ -115,19 +121,19 @@ function onSubmitCard(eve) {
     });
 }
 
-function creatSingleCard(newObj) {
+function creatSingleCard(updateObj) {
   let div = document.createElement("div");
   div.className = "col-md-3 mt-4";
-  div.id = newObj.id;
+  div.id = updateObj.id;
 
   div.innerHTML = `
     
       <div class="card">
-        <div class="card-header"><h2>${newObj.name}</h2></div>
+        <div class="card-header"><h2>${updateObj.name}</h2></div>
           <div class="card-body">
-            <div><strong> ${newObj.email}</strong></div>
-            <div class="mt-4">${newObj.body}</div>
-            <div class="mt-4"><strong>${newObj.postId}</strong></div>
+            <div><strong> ${updateObj.email}</strong></div>
+            <div class="mt-4">${updateObj.body}</div>
+            <div class="mt-4"><strong>${updateObj.postId}</strong></div>
 
           </div>
           <div class="card-footer d-flex justify-content-between">
@@ -144,6 +150,7 @@ function creatSingleCard(newObj) {
     
     `;
   commentContainer.prepend(div);
+  commentForm.reset();
   snackbar("New Post Add successfully", "success");
 }
 
@@ -199,11 +206,11 @@ function updateCard() {
 
       div.innerHTML = `
       <div class="card">
-      <div class="card-header"><h2>${newObj.name}</h2></div>
+      <div class="card-header"><h2>${updateObj.name}</h2></div>
         <div class="card-body">
-          <div><strong> ${newObj.email}</strong></div>
-          <div class="mt-4">${newObj.body}</div>
-          <div class="mt-4"><strong>${newObj.postId}</strong></div>
+          <div><strong> ${updateObj.email}</strong></div>
+          <div class="mt-4">${updateObj.body}</div>
+          <div class="mt-4"><strong>${updateObj.postId}</strong></div>
 
         </div>
         <div class="card-footer d-flex justify-content-between">
@@ -229,11 +236,17 @@ function updateCard() {
       });
 
       commentForm.reset();
+      $(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+      });
 
       snackbar("Comment updated successfully", "success");
     })
     .catch(() => {
       snackbar("Something went wrong", "error");
+    })
+    .finally(() => {
+      spinner.classList.add("d-none");
     });
 }
 
@@ -264,6 +277,9 @@ function onDelete(ele) {
           })
           .catch(() => {
             snackbar("Something went wrong", "error");
+          })
+          .finally(() => {
+            spinner.classList.add("d-none");
           });
       }
     });
